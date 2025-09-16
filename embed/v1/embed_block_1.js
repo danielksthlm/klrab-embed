@@ -1078,6 +1078,15 @@ function __klrab_clearCalendarUI() {
     document.querySelectorAll('.calendar-times, .calendar-day-times').forEach(n => {
       if (!n.childElementCount) n.style.display = 'none';
     });
+    // Hide the main calendar wrapper as well, to avoid rendering an empty calendar
+    try {
+      const wrap = document.getElementById('calendar_wrapper');
+      if (wrap) {
+        wrap.style.display = 'none';
+        wrap.style.opacity = '0';
+        wrap.style.visibility = 'hidden';
+      }
+    } catch {}
   } catch {}
 }
 
